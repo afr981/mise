@@ -30,6 +30,7 @@ function isActive(pathname: string, href: string): boolean {
 
 export function DesktopNav() {
   const pathname = usePathname();
+  if (pathname === "/login") return null;
   return (
     <header className="sticky top-0 z-40 hidden bg-background/95 backdrop-blur md:block">
       <div className="mx-auto flex h-16 max-w-5xl items-center gap-1 px-4">
@@ -57,6 +58,7 @@ export function DesktopNav() {
 
 export function MobileNav() {
   const pathname = usePathname();
+  if (pathname === "/login") return null;
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
       <div className="flex items-center justify-between px-4 py-3">

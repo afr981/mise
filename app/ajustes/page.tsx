@@ -1,4 +1,5 @@
 import { getCurrentUser } from "@/lib/auth";
+import { PasswordForm } from "./password-form";
 import { SettingsForm } from "./settings-form";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,14 @@ export default async function SettingsPage() {
           priceStaleDays: String(settings?.priceStaleDays ?? 30),
         }}
       />
+
+      <div className="space-y-3 border-t border-border pt-4">
+        <div>
+          <h2 className="text-xl">Cuenta</h2>
+          <p className="mt-0.5 text-sm text-muted-foreground">{user.email}</p>
+        </div>
+        <PasswordForm />
+      </div>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { getCurrentUser } from "@/lib/auth";
+import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { readReceiptImage } from "@/lib/storage";
 
@@ -8,7 +8,8 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  const user = await getCurrentUser();
+  const user = await getSessionUser();
+  if (!user) return new Response("No autenticado", { status: 401 });
   const receipt = await prisma.receiptImport.findFirst({
     where: { id, userId: user.id },
     select: { imageKey: true },

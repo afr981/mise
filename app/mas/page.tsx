@@ -2,6 +2,7 @@ import {
   Archive,
   ChevronRight,
   CookingPot,
+  LogOut,
   MapPin,
   Package,
   ReceiptText,
@@ -11,6 +12,8 @@ import {
   Tag,
   Layers,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { logout } from "@/lib/actions/auth";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 
@@ -62,7 +65,15 @@ const LINKS = [
 export default function MorePage() {
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl">Más</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-3xl">Más</h1>
+        <form action={logout}>
+          <Button type="submit" variant="outline" size="sm">
+            <LogOut data-slot="icon" />
+            Salir
+          </Button>
+        </form>
+      </div>
       <div className="space-y-2">
         {LINKS.map((link) => {
           const Icon = link.icon;

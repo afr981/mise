@@ -60,11 +60,14 @@ enum ReceiptLineStatus {
 // ─── Usuario ────────────────────────────────────────────────────────
 
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  /** bcrypt; null = usuario sin contraseña todavía (flujo de primer ingreso) */
+  passwordHash String?
+  createdAt    DateTime @default(now())
 
+  sessions       Session[]
   settings       UserSettings?
   categories     Category[]
   ingredients    Ingredient[]
@@ -78,6 +81,18 @@ model User {
   pantryItems    PantryItem[]
   receiptImports ReceiptImport[]
   productAliases ProductAlias[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  /** sha256 del token que viaja en la cookie (el token en claro nunca se persiste) */
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
 }
 
 model UserSettings {
