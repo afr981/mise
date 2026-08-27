@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --font-heading: var(--font-caprasimo), system-ui, sans-serif;
+  /* Rampas del design system Organic (terracota / oliva / superficie) */
+  --color-terra-100: var(--terra-100);
+  --color-terra-200: var(--terra-200);
+  --color-terra-300: var(--terra-300);
+  --color-terra-400: var(--terra-400);
+  --color-terra-600: var(--terra-600);
+  --color-terra-700: var(--terra-700);
+  --color-terra-800: var(--terra-800);
+  --color-terra-900: var(--terra-900);
+  --color-olive-100: var(--olive-100);
+  --color-olive-200: var(--olive-200);
+  --color-olive-400: var(--olive-400);
+  --color-olive-600: var(--olive-600);
+  --color-olive-700: var(--olive-700);
+  --color-olive-800: var(--olive-800);
+  --color-olive-900: var(--olive-900);
+  --color-surface: var(--surface);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Design system "Organic": crema cálido + terracota + oliva.
+   El diseño se compromete con un solo look claro (no hay modo oscuro). */
+:root {
+  --background: #f5ead8;
+  --foreground: #201e1d;
+  --card: #f9f4ed;
+  --card-foreground: #201e1d;
+  --popover: #f9f4ed;
+  --popover-foreground: #201e1d;
+  --primary: #c67139;
+  --primary-foreground: #f5ead8;
+  --secondary: #e1eecc;
+  --secondary-foreground: #3d472b;
+  --muted: #ebddc5;
+  --muted-foreground: #645c50;
+  --accent: #eee7db;
+  --accent-foreground: #201e1d;
+  --destructive: #a33a24;
+  --border: color-mix(in srgb, #201e1d 16%, transparent);
+  --input: color-mix(in srgb, #201e1d 16%, transparent);
+  --ring: #c67139;
+  --chart-1: #c67139;
+  --chart-2: #728157;
+  --chart-3: #f6a06b;
+  --chart-4: #aebf92;
+  --chart-5: #8c491a;
+  --radius: 1.25rem;
+  --sidebar: #f9f4ed;
+  --sidebar-foreground: #201e1d;
+  --sidebar-primary: #c67139;
+  --sidebar-primary-foreground: #f5ead8;
+  --sidebar-accent: #eee7db;
+  --sidebar-accent-foreground: #201e1d;
+  --sidebar-border: color-mix(in srgb, #201e1d 16%, transparent);
+  --sidebar-ring: #c67139;
+
+  /* Rampas tonales del DS (mismas escalas OKLCH que el original) */
+  --surface: #ebddc5;
+  --terra-100: #fff2eb;
+  --terra-200: #ffe1d0;
+  --terra-300: #ffc6a5;
+  --terra-400: #f6a06b;
+  --terra-600: #b2622d;
+  --terra-700: #8c491a;
+  --terra-800: #643312;
+  --terra-900: #402310;
+  --olive-100: #f0fae1;
+  --olive-200: #e1eecc;
+  --olive-400: #aebf92;
+  --olive-600: #728157;
+  --olive-700: #56633f;
+  --olive-800: #3d472b;
+  --olive-900: #272e1b;
+}
+
+/* Un solo look: el modo oscuro hereda la misma paleta. */
+.dark {
+  --background: #f5ead8;
+  --foreground: #201e1d;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-caprasimo), system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+  }
+  ::selection {
+    background: color-mix(in srgb, #c67139 30%, transparent);
+  }
+}
+
+/* Look "Organic": controles pill y titulares con la display face.
+   El !important en border-radius es deliberado: pisa los radios por-tamaño
+   del preset nova sin tocar cada variante del componente generado. */
+[data-slot="button"] {
+  border-radius: 999px !important;
+  font-family: var(--font-caprasimo), system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+[data-slot="input"]:not(textarea),
+[data-slot="select-trigger"] {
+  border-radius: 999px !important;
+  padding-inline: 14px;
+}
+[data-slot="checkbox"] {
+  border-radius: 999px !important;
+  border-width: 2px;
+}
+[data-slot="card-title"] {
+  font-family: var(--font-caprasimo), system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+[data-slot="dialog-title"] {
+  font-family: var(--font-caprasimo), system-ui, sans-serif;
+  font-weight: 400;
+}
+/* Números protagonistas (totales, kcal) en la display face */
+.font-heading {
+  font-family: var(--font-caprasimo), system-ui, sans-serif;
+  font-weight: 400;
+}
