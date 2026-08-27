@@ -20,7 +20,7 @@ export default async function LoginPage() {
           Todo medido, pesado y listo antes de empezar.
         </p>
       </div>
-      {needsSetup && owner ? <SetupForm ownerEmail={owner.email} /> : <LoginForm />}
+      {needsSetup ? <SetupForm ownerEmail={owner?.email ?? null} /> : <LoginForm />}
     </div>
   );
 }

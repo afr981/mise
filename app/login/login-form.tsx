@@ -58,8 +58,8 @@ export function LoginForm() {
   );
 }
 
-/** Primer ingreso: la instancia todavía no tiene contraseña. */
-export function SetupForm({ ownerEmail }: { ownerEmail: string }) {
+/** Primer ingreso: la instancia todavía no tiene contraseña (ownerEmail null = base vacía). */
+export function SetupForm({ ownerEmail }: { ownerEmail: string | null }) {
   const [state, formAction] = useActionState(setupFirstPassword, null);
   const fieldErrors = state && !state.ok ? state.fieldErrors : undefined;
 
@@ -71,9 +71,29 @@ export function SetupForm({ ownerEmail }: { ownerEmail: string }) {
         </p>
       ) : null}
       <p className="rounded-2xl bg-secondary px-3.5 py-2.5 text-sm text-secondary-foreground">
-        Primer ingreso: creá la contraseña para <strong>{ownerEmail}</strong>. Después de esto,
-        esta pantalla desaparece.
+        {ownerEmail ? (
+          <>
+            Primer ingreso: creá la contraseña para <strong>{ownerEmail}</strong>. Después de
+            esto, esta pantalla desaparece.
+          </>
+        ) : (
+          <>Primer ingreso: creá tu usuario. Después de esto, esta pantalla desaparece.</>
+        )}
       </p>
+      {ownerEmail === null ? (
+        <div className="space-y-1.5">
+          <Label htmlFor="email">Tu email</Label>
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            className="h-12"
+          />
+          <FieldError errors={fieldErrors} name="email" />
+        </div>
+      ) : null}
       <div className="space-y-1.5">
         <Label htmlFor="password">Contraseña nueva</Label>
         <Input

@@ -55,6 +55,7 @@ export async function login(
 
 const setupSchema = z
   .object({
+    email: z.string().trim().toLowerCase().max(200).optional(),
     password: z.string().min(8, "Mínimo 8 caracteres").max(200),
     confirm: z.string(),
   })
@@ -70,8 +71,9 @@ export async function needsFirstRunSetup(): Promise<boolean> {
 }
 
 /**
- * Primer ingreso: crea la contraseña del dueño. Solo funciona mientras NINGÚN
- * usuario tenga contraseña; después desaparece para siempre.
+ * Primer ingreso: crea la contraseña del dueño (y el usuario, si la base está
+ * vacía — deploy sin seed). Solo funciona mientras NINGÚN usuario tenga
+ * contraseña; después desaparece para siempre.
  */
 export async function setupFirstPassword(
   _prev: ActionResult | null,
@@ -83,8 +85,16 @@ export async function setupFirstPassword(
   const parsed = setupSchema.safeParse(formDataToObject(formData));
   if (!parsed.success) return { ok: false, fieldErrors: fieldErrorsFromZod(parsed.error) };
 
-  const owner = await prisma.user.findFirst({ orderBy: { createdAt: "asc" } });
-  if (!owner) return { ok: false, error: "No hay usuario. Ejecutá el seed primero." };
+  let owner = await prisma.user.findFirst({ orderBy: { createdAt: "asc" } });
+  if (!owner) {
+    const email = parsed.data.email ?? "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return { ok: false, fieldErrors: { email: ["Email inválido"] } };
+    }
+    owner = await prisma.user.create({
+      data: { email, settings: { create: {} } },
+    });
+  }
 
   await prisma.user.update({
     where: { id: owner.id },
