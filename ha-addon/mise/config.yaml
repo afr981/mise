@@ -1,0 +1,46 @@
+name: "Mise"
+version: "0.1.0"
+slug: "mise"
+description: "Precios, recetas e importación de tickets con OCR"
+url: "https://github.com/afr981/mise/tree/main/ha-addon/mise"
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: manual
+stage: experimental
+backup: cold
+webui: "http://[HOST]:[PORT:3000]/"
+watchdog: "tcp://[HOST]:3000"
+ports:
+  3000/tcp: 3000
+ports_description:
+  3000/tcp: "Interfaz web de Mise"
+environment:
+  NODE_ENV: "production"
+  NEXT_TELEMETRY_DISABLED: "1"
+  DO_NOT_TRACK: "1"
+  NPM_CONFIG_UPDATE_NOTIFIER: "0"
+  HOSTNAME: "0.0.0.0"
+  PORT: "3000"
+  RECEIPT_STORAGE_DIR: "/data/storage"
+options:
+  log_level: "info"
+  postgres_host: ""
+  postgres_port: 5432
+  postgres_db: "mise"
+  postgres_user: "mise"
+  postgres_password: ""
+  receipt_parser_model: "claude-opus-5"
+  feature_off_lookup: false
+schema:
+  log_level: "list(trace|debug|info|notice|warning|error|fatal)"
+  postgres_host: "str"
+  postgres_port: "port"
+  postgres_db: "str"
+  postgres_user: "str"
+  postgres_password: "password"
+  anthropic_api_key: "password?"
+  receipt_parser_model: "str?"
+  feature_off_lookup: "bool"

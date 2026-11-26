@@ -7,7 +7,11 @@ import path from "node:path";
  * autenticada /api/tickets/[id]/imagen — nunca desde /public.
  */
 
-const RECEIPTS_DIR = path.join(process.cwd(), "storage", "receipts");
+const RECEIPTS_ROOT = process.env.RECEIPT_STORAGE_DIR
+  ? path.resolve(process.env.RECEIPT_STORAGE_DIR)
+  : path.join(process.cwd(), "storage");
+
+const RECEIPTS_DIR = path.join(RECEIPTS_ROOT, "receipts");
 
 const EXT_BY_MIME: Record<string, string> = {
   "image/jpeg": "jpg",

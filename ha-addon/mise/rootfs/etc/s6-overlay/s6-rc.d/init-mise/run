@@ -1,0 +1,64 @@
+#!/command/with-contenv bashio
+
+set -e
+
+cd /app || exit 1
+
+bashio::config.require 'postgres_host'
+bashio::config.require 'postgres_password'
+
+postgres_host=$(bashio::config 'postgres_host')
+postgres_port=$(bashio::config 'postgres_port')
+postgres_db=$(bashio::config 'postgres_db')
+postgres_user=$(bashio::config 'postgres_user')
+postgres_password=$(bashio::config 'postgres_password')
+receipt_parser_model=$(bashio::config 'receipt_parser_model')
+feature_off_lookup=$(bashio::config 'feature_off_lookup')
+
+urlencode() {
+  jq -nr --arg value "$1" '$value | @uri'
+}
+
+write_env() {
+  local name="$1"
+  local value="$2"
+  printf '%s' "${value}" > "/var/run/s6/container_environment/${name}"
+  export "${name}=${value}"
+}
+
+database_url="postgresql://$(urlencode "${postgres_user}"):$(urlencode "${postgres_password}")@${postgres_host}:${postgres_port}/${postgres_db}"
+
+mkdir -p /data/storage/receipts
+
+bashio::log.info "Configurando Mise contra ${postgres_host}:${postgres_port}/${postgres_db}"
+
+write_env DATABASE_URL "${database_url}"
+
+if [[ -n "${receipt_parser_model}" ]]; then
+  write_env RECEIPT_PARSER_MODEL "${receipt_parser_model}"
+fi
+
+if [[ "${feature_off_lookup}" == "true" ]]; then
+  write_env FEATURE_OFF_LOOKUP "1"
+else
+  write_env FEATURE_OFF_LOOKUP "0"
+fi
+
+if bashio::config.has_value 'anthropic_api_key'; then
+  write_env ANTHROPIC_API_KEY "$(bashio::config 'anthropic_api_key')"
+fi
+
+migrated=false
+for attempt in $(seq 1 30); do
+  if node node_modules/prisma/build/index.js migrate deploy; then
+    migrated=true
+    break
+  fi
+  bashio::log.warning "Postgres no disponible; reintento ${attempt}/30 en 5s"
+  sleep 5
+done
+
+if [[ "${migrated}" != "true" ]]; then
+  bashio::log.error "No se pudieron aplicar las migraciones de Mise"
+  exit 1
+fi

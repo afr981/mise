@@ -1,0 +1,30 @@
+configuration:
+  log_level:
+    name: "Log level"
+    description: "Add-on log verbosity."
+  postgres_host:
+    name: "Postgres host"
+    description: "Internal hostname of the Postgres add-on, for example <repo-id>-postgres-latest."
+  postgres_port:
+    name: "Postgres port"
+    description: "Internal Postgres port."
+  postgres_db:
+    name: "Database"
+    description: "Mise database name."
+  postgres_user:
+    name: "Postgres user"
+    description: "User with permissions on the Mise database."
+  postgres_password:
+    name: "Postgres password"
+    description: "Postgres user password. Use !secret."
+  anthropic_api_key:
+    name: "Anthropic API key"
+    description: "Optional. When empty, Mise uses local Tesseract OCR. Use !secret."
+  receipt_parser_model:
+    name: "Claude OCR model"
+    description: "Model used when an Anthropic API key is set."
+  feature_off_lookup:
+    name: "Open Food Facts lookup"
+    description: "Enrich barcodes with Open Food Facts data."
+network:
+  3000/tcp: "Mise web interface"

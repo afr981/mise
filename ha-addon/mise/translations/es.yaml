@@ -1,0 +1,30 @@
+configuration:
+  log_level:
+    name: "Nivel de log"
+    description: "Nivel de detalle de los logs del add-on."
+  postgres_host:
+    name: "Host de Postgres"
+    description: "Hostname interno del add-on de Postgres, por ejemplo <repo-id>-postgres-latest."
+  postgres_port:
+    name: "Puerto de Postgres"
+    description: "Puerto interno de Postgres."
+  postgres_db:
+    name: "Base de datos"
+    description: "Nombre de la base de datos de Mise."
+  postgres_user:
+    name: "Usuario de Postgres"
+    description: "Usuario con permisos sobre la base de datos de Mise."
+  postgres_password:
+    name: "Password de Postgres"
+    description: "Password del usuario de Postgres. Usar !secret."
+  anthropic_api_key:
+    name: "Clave de Anthropic"
+    description: "Opcional. Si se deja vacía, Mise usa Tesseract local para OCR. Usar !secret."
+  receipt_parser_model:
+    name: "Modelo OCR de Claude"
+    description: "Modelo usado cuando hay clave de Anthropic."
+  feature_off_lookup:
+    name: "Consultar Open Food Facts"
+    description: "Enriquece códigos de barras con datos de Open Food Facts."
+network:
+  3000/tcp: "Interfaz web de Mise"
